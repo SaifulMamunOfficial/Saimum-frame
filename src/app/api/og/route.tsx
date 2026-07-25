@@ -46,7 +46,7 @@ export async function GET(req: NextRequest) {
               F
             </div>
             <span style={{ fontSize: 64, fontWeight: 'bold', color: 'white' }}>
-              FrameIt
+              SaimumFrame
             </span>
           </div>
 
