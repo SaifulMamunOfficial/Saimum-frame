@@ -18,7 +18,7 @@ interface FrameCardProps {
 
 export function FrameCard({ frame, className, onClick }: FrameCardProps) {
   const locale = useLocale();
-  const { selectedFrameId } = useEditorStore();
+  const { selectedFrameId, userImageUrl } = useEditorStore();
   const isSelected = selectedFrameId === frame.id;
   
   const title = locale === "bn" ? frame.titleBn : frame.title;
@@ -37,14 +37,30 @@ export function FrameCard({ frame, className, onClick }: FrameCardProps) {
         {/* Transparent checkerboard background */}
         <div className="absolute inset-0 bg-checkerboard opacity-20" />
         
-        {/* Frame Image */}
-        <Image
-          src={frame.currentVersion?.imageUrl || ""}
-          alt={title}
-          fill
-          className="object-contain p-2 z-10 drop-shadow-md transition-transform duration-300 group-hover:scale-105"
-          sizes="(max-width: 768px) 50vw, 33vw"
-        />
+        {/* Image Container with padding and hover scale */}
+        <div className="absolute inset-0 p-2 transition-transform duration-300 group-hover:scale-105 pointer-events-none">
+          <div className="relative w-full h-full">
+            {/* User Image Preview (if uploaded) */}
+            {userImageUrl && (
+              <Image
+                src={userImageUrl}
+                alt="User preview"
+                fill
+                className="object-cover z-0"
+                unoptimized // object URLs can't be optimized by Next.js
+              />
+            )}
+            
+            {/* Frame Image */}
+            <Image
+              src={frame.currentVersion?.imageUrl || ""}
+              alt={title}
+              fill
+              className="object-contain z-10 drop-shadow-md"
+              sizes="(max-width: 768px) 50vw, 33vw"
+            />
+          </div>
+        </div>
 
         {/* Selected Overlay */}
         {isSelected && (

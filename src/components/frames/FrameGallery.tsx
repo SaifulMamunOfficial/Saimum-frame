@@ -39,9 +39,9 @@ export function FrameGallery() {
   // Loading skeleton
   if (frames.length === 0 && isLoading) {
     return (
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-4">
+      <div className="grid grid-flow-col auto-cols-[160px] md:grid-flow-row md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-4 overflow-x-auto pb-4 snap-x">
         {Array.from({ length: 8 }).map((_, i) => (
-          <div key={i} className="flex flex-col gap-2">
+          <div key={i} className="flex flex-col gap-2 snap-start">
             <Skeleton className="aspect-square w-full rounded-xl" />
             <Skeleton className="h-4 w-3/4" />
             <Skeleton className="h-3 w-1/2" />
@@ -61,21 +61,22 @@ export function FrameGallery() {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-4">
+      <div className="grid grid-flow-col auto-cols-[160px] md:grid-flow-row md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-4 overflow-x-auto pb-4 snap-x">
         {frames.map((frame) => (
-          <FrameCard
-            key={frame.id}
-            frame={frame}
-            onClick={() => setSelectedFrameId(frame.id)}
-          />
+          <div key={frame.id} className="snap-start">
+            <FrameCard
+              frame={frame}
+              onClick={() => setSelectedFrameId(frame.id)}
+            />
+          </div>
         ))}
       </div>
       
       {/* Loading more indicator */}
       {isLoading && frames.length > 0 && (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-4 opacity-50">
+        <div className="grid grid-flow-col auto-cols-[160px] md:grid-flow-row md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-4 overflow-x-auto pb-4 snap-x opacity-50">
           {Array.from({ length: 4 }).map((_, i) => (
-            <div key={`loading-more-${i}`} className="flex flex-col gap-2">
+            <div key={`loading-more-${i}`} className="flex flex-col gap-2 snap-start">
               <Skeleton className="aspect-square w-full rounded-xl" />
               <Skeleton className="h-4 w-3/4" />
               <Skeleton className="h-3 w-1/2" />

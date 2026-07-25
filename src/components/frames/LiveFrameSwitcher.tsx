@@ -14,7 +14,7 @@ interface LiveFrameSwitcherProps {
 
 export function LiveFrameSwitcher({ frames, className }: LiveFrameSwitcherProps) {
   const t = useTranslations("frames");
-  const { selectedFrameId, setSelectedFrameId } = useEditorStore();
+  const { selectedFrameId, setSelectedFrameId, userImageUrl } = useEditorStore();
 
   if (!frames || frames.length === 0) return null;
 
@@ -42,13 +42,27 @@ export function LiveFrameSwitcher({ frames, className }: LiveFrameSwitcherProps)
                 aria-pressed={isSelected}
               >
                 <div className="absolute inset-0 bg-checkerboard opacity-20" />
-                <Image
-                  src={frame.currentVersion?.imageUrl || ""}
-                  alt={frame.title}
-                  fill
-                  className="object-contain p-1.5 z-10 hover:scale-110 transition-transform"
-                  sizes="80px"
-                />
+                
+                <div className="absolute inset-0 p-1.5 hover:scale-110 transition-transform pointer-events-none">
+                  <div className="relative w-full h-full">
+                    {userImageUrl && (
+                      <Image
+                        src={userImageUrl}
+                        alt="User preview"
+                        fill
+                        className="object-cover z-0"
+                        unoptimized
+                      />
+                    )}
+                    <Image
+                      src={frame.currentVersion?.imageUrl || ""}
+                      alt={frame.title}
+                      fill
+                      className="object-contain z-10"
+                      sizes="80px"
+                    />
+                  </div>
+                </div>
               </button>
             );
           })}

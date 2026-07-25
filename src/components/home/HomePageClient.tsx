@@ -75,15 +75,15 @@ export function HomePageClient() {
           </div>
           
           {/* Mobile Controls */}
-          <div className="lg:hidden flex gap-2">
-            <BottomSheet title="Editor Controls">
+          <div className="lg:hidden flex flex-col gap-4 mt-2">
+            <div className="bg-muted/20 p-3 rounded-2xl border shadow-sm">
               <CanvasToolbar variant="mobile" />
-              <div className="mt-6">
-                <ExportPanel />
-              </div>
-            </BottomSheet>
-            <div className="flex-1 overflow-hidden">
+            </div>
+            <div className="w-full">
               <LiveFrameSwitcher frames={frames} />
+            </div>
+            <div className="w-full">
+              <ExportPanel />
             </div>
           </div>
         </div>

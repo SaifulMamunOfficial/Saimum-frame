@@ -55,32 +55,61 @@ export function CanvasToolbar({ variant = "desktop", className }: CanvasToolbarP
 
   if (variant === "mobile") {
     return (
-      <div className={cn("flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none", className)}>
-        <UndoRedoButtons size="sm" />
-        <div className="w-px h-8 bg-border mx-1 shrink-0" />
-        {tools.map((tool) => (
+      <div className={cn("flex flex-col gap-3", className)}>
+        {/* Zoom Slider for Mobile */}
+        <div className="flex items-center gap-3 px-2">
+          <span className="text-xs font-medium text-muted-foreground w-10">
+            {Math.round(transform.scaleX * 100)}%
+          </span>
+          <Slider
+            min={10}
+            max={100}
+            step={5}
+            value={[Math.round(transform.scaleX * 100)]}
+            onValueChange={(val: any) => {
+              const numVal = Array.isArray(val) ? val[0] : val;
+              const newScale = numVal / 100;
+              editorEngine.setTransform({ ...transform, scaleX: newScale, scaleY: newScale });
+            }}
+            disabled={disabled}
+            aria-label="Zoom level"
+            className="flex-1"
+          />
+        </div>
+        
+        {/* Tools Row */}
+        <div className="flex items-center justify-between overflow-x-auto pb-1 scrollbar-none gap-1">
+          <div className="flex items-center gap-1">
+            <UndoRedoButtons size="sm" />
+          </div>
+          <div className="w-px h-6 bg-border mx-1 shrink-0" />
+          <div className="flex items-center gap-1">
+            {tools.map((tool) => (
+              <Button
+                key={tool.label}
+                variant="ghost"
+                size="icon"
+                className="h-9 w-9 shrink-0"
+                disabled={disabled}
+                onClick={tool.onClick}
+                aria-label={tool.label}
+              >
+                <tool.icon className="h-4 w-4" />
+              </Button>
+            ))}
+          </div>
+          <div className="w-px h-6 bg-border mx-1 shrink-0" />
           <Button
-            key={tool.label}
             variant="ghost"
             size="icon"
-            className="h-9 w-9 shrink-0"
+            className="h-9 w-9 shrink-0 text-destructive hover:text-destructive hover:bg-destructive/10"
             disabled={disabled}
-            onClick={tool.onClick}
-            aria-label={tool.label}
+            onClick={() => editorEngine.reset()}
+            aria-label="Reset"
           >
-            <tool.icon className="h-4 w-4" />
+            <RotateCcwSquare className="h-4 w-4" />
           </Button>
-        ))}
-        <div className="w-px h-8 bg-border mx-1 shrink-0" />
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-9 w-9 shrink-0 text-destructive hover:text-destructive hover:bg-destructive/10"
-          disabled={disabled}
-          onClick={() => editorEngine.reset()}
-        >
-          <RotateCcwSquare className="h-4 w-4" />
-        </Button>
+        </div>
       </div>
     );
   }
@@ -102,6 +131,7 @@ export function CanvasToolbar({ variant = "desktop", className }: CanvasToolbarP
               const file = e.target.files?.[0];
               if (file) {
                 editorEngine.loadUserImage(file);
+                useEditorStore.getState().setUserImageUrl(URL.createObjectURL(file));
               }
             }}
           />
@@ -177,7 +207,7 @@ export function CanvasToolbar({ variant = "desktop", className }: CanvasToolbarP
           </Label>
           <Slider
             min={10}
-            max={500}
+            max={100}
             step={5}
             value={[Math.round(transform.scaleX * 100)]}
             onValueChange={(val: any) => {

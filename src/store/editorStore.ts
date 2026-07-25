@@ -28,8 +28,11 @@ interface EditorStore extends SessionData {
   // Safe area overlay
   showSafeArea: boolean;
 
+  userImageUrl: string | null;
+
   // Actions
   setHasImage: (has: boolean) => void;
+  setUserImageUrl: (url: string | null) => void;
   setTransform: (transform: TransformState) => void;
   setSelectedFrameId: (id: string | null) => void;
   setPreviewFrameId: (id: string | null) => void;
@@ -60,6 +63,7 @@ export const useEditorStore = create<EditorStore>()(
 
         // Non-persisted state
         hasImage: false,
+        userImageUrl: null,
         isLoading: false,
         isExporting: false,
         exportProgress: 0,
@@ -70,6 +74,7 @@ export const useEditorStore = create<EditorStore>()(
 
         // Actions
         setHasImage: (has) => set({ hasImage: has }),
+        setUserImageUrl: (url) => set({ userImageUrl: url }),
         setTransform: (transform) => set({ transform }),
         setSelectedFrameId: (id) => set({ selectedFrameId: id }),
         setPreviewFrameId: (id) => set({ previewFrameId: id }),

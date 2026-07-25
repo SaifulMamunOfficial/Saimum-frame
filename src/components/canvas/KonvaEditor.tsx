@@ -202,6 +202,7 @@ export function KonvaEditor({ className }: KonvaEditorProps) {
               const file = e.target.files?.[0];
               if (file) {
                 editorEngine.loadUserImage(file);
+                useEditorStore.getState().setUserImageUrl(URL.createObjectURL(file));
               }
             }}
           />
