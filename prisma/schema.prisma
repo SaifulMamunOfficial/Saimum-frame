@@ -1,0 +1,100 @@
+// This is your Prisma schema file
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Frame {
+  id            String          @id @default(cuid())
+  slug          String          @unique
+  title         String
+  titleBn       String
+  description   String?
+  descriptionBn String?
+  categoryId    String
+  category      FrameCategory   @relation(fields: [categoryId], references: [id])
+  versions      FrameVersion[]
+  stats         FrameStats?
+  tags          String          @default("") // comma-separated
+  isActive      Boolean         @default(true)
+  isPinned      Boolean         @default(false)
+  sortOrder     Int             @default(0)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  @@index([categoryId])
+  @@index([isActive, sortOrder])
+  @@index([slug])
+}
+
+model FrameVersion {
+  id        String   @id @default(cuid())
+  frameId   String
+  frame     Frame    @relation(fields: [frameId], references: [id], onDelete: Cascade)
+  version   Int
+  imageUrl  String
+  isLatest  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@unique([frameId, version])
+  @@index([frameId, isLatest])
+}
+
+model FrameCategory {
+  id        String   @id @default(cuid())
+  name      String
+  nameBn    String
+  slug      String   @unique
+  icon      String?
+  frames    Frame[]
+  sortOrder Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+}
+
+model FrameStats {
+  id              String   @id @default(cuid())
+  frameId         String   @unique
+  frame           Frame    @relation(fields: [frameId], references: [id], onDelete: Cascade)
+  totalViews      Int      @default(0)
+  totalUploads    Int      @default(0)
+  totalOpens      Int      @default(0)
+  totalGenerates  Int      @default(0)
+  totalDownloads  Int      @default(0)
+  updatedAt       DateTime @updatedAt
+}
+
+model AnalyticsEvent {
+  id         String   @id @default(cuid())
+  frameId    String?
+  eventType  String   // visitor | frame_open | upload | generate | download
+  format     String?  // png | jpg | webp
+  resolution Int?     // 1024 | 2048 | 3000 | 4096
+  device     String?  // mobile | tablet | desktop
+  browser    String?  // chrome | safari | firefox | samsung | edge | other
+  locale     String?  // en | bn
+  createdAt  DateTime @default(now())
+
+  @@index([eventType, createdAt])
+  @@index([frameId, eventType])
+  @@index([createdAt])
+}
+
+model AdminSession {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([token])
+  @@index([expiresAt])
+}
