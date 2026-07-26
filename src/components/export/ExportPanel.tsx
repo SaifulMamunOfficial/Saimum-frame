@@ -60,7 +60,9 @@ export function ExportPanel() {
           <label className="text-sm font-medium text-foreground/80">{t("resolution")}</label>
           <Select 
             value={exportResolution.toString()} 
-            onValueChange={(val) => setExportResolution(parseInt(val) as ExportResolution)}
+            onValueChange={(val) => {
+              if (val) setExportResolution(parseInt(val) as ExportResolution);
+            }}
             disabled={isExporting || !hasImage}
           >
             <SelectTrigger className="w-[150px] h-8 text-xs bg-background shadow-sm border-border/60 focus:ring-1 focus:ring-primary/30">
