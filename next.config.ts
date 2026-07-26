@@ -51,7 +51,7 @@ const nextConfig: NextConfig = {
   },
 
   // Output for Docker
-  output: "standalone",
+  // output: "standalone", // Removed because it breaks `next start` on Nixpacks
 
   // Experimental features
   experimental: {
