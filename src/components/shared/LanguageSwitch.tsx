@@ -11,13 +11,17 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Languages } from "lucide-react";
 
+import { useParams } from "next/navigation";
+
 export function LanguageSwitch() {
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
+  const params = useParams();
 
   const switchLanguage = (newLocale: "en" | "bn") => {
-    router.replace(pathname, { locale: newLocale });
+    // @ts-expect-error -- Typed routes require params to be strongly typed, but we handle all routes dynamically here
+    router.replace({ pathname, params }, { locale: newLocale });
   };
 
   return (
