@@ -1,4 +1,4 @@
-﻿import { prisma } from "@/lib/db/prisma";
+import { prisma } from "@/lib/db/prisma";
 import { BarChart3, Activity, Users, MonitorSmartphone } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 
@@ -6,10 +6,15 @@ export default async function AdminAnalytics() {
   const events = await prisma.analyticsEvent.findMany({
     orderBy: { createdAt: "desc" },
     take: 50,
-    include: {
-      frame: { select: { title: true } }
-    }
   });
+
+  const frameIds = events.map(e => e.frameId).filter(Boolean) as string[];
+  const frames = await prisma.frame.findMany({
+    where: { id: { in: frameIds } },
+    select: { id: true, title: true }
+  });
+  
+  const frameMap = new Map(frames.map(f => [f.id, f.title]));
 
   const totalEvents = await prisma.analyticsEvent.count();
   const todayEvents = await prisma.analyticsEvent.count({
@@ -67,7 +72,7 @@ export default async function AdminAnalytics() {
                     {event.eventType}
                   </span>
                 </td>
-                <td className="px-4 py-3">{event.frame?.title || "-"}</td>
+                <td className="px-4 py-3">{event.frameId ? frameMap.get(event.frameId) || "-" : "-"}</td>
                 <td className="px-4 py-3 text-muted-foreground capitalize">
                   {[event.device, event.browser].filter(Boolean).join(" • ") || "-"}
                 </td>
