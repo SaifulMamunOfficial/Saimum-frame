@@ -14,12 +14,14 @@ export const metadata = {
   description: "Admin panel for SaimumFrame",
 };
 
+import AdminLayoutWrapper from "./AdminLayoutWrapper";
+
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`min-h-screen bg-background font-sans antialiased ${inter.variable}`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <AdminLayout>{children}</AdminLayout>
+          <AdminLayoutWrapper>{children}</AdminLayoutWrapper>
           <Toaster position="top-center" />
         </ThemeProvider>
       </body>
