@@ -1,4 +1,4 @@
-import { Frame, FrameStats } from "@prisma/client";
+import { Frame, FrameStats } from "@/generated/prisma";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { Download, Eye, MousePointerClick } from "lucide-react";
