@@ -1,20 +1,17 @@
 import { ReactNode } from "react";
 import Link from "next/link";
 import { LayoutDashboard, Frame, BarChart3, Settings, LogOut } from "lucide-react";
-import { useTranslations } from "next-intl";
 
 interface AdminLayoutProps {
   children: ReactNode;
 }
 
 export function AdminLayout({ children }: AdminLayoutProps) {
-  const t = useTranslations("admin");
-
   const navItems = [
-    { name: t("dashboard") || "Dashboard", href: "/admin", icon: LayoutDashboard },
-    { name: t("frames") || "Frames", href: "/admin/frames", icon: Frame },
-    { name: t("analytics") || "Analytics", href: "/admin/analytics", icon: BarChart3 },
-    { name: t("settings") || "Settings", href: "/admin/settings", icon: Settings },
+    { name: "Dashboard", href: "/admin", icon: LayoutDashboard },
+    { name: "Frames", href: "/admin/frames", icon: Frame },
+    { name: "Analytics", href: "/admin/analytics", icon: BarChart3 },
+    { name: "Settings", href: "/admin/settings", icon: Settings },
   ];
 
   return (
@@ -28,14 +25,14 @@ export function AdminLayout({ children }: AdminLayoutProps) {
           </Link>
         </div>
         
-        <nav className="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+        <nav className="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-colors"
+              className="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-muted-foreground hover:bg-primary/10 hover:text-primary transition-all"
             >
-              <item.icon className="h-4 w-4" />
+              <item.icon className="h-4 w-4 transition-transform group-hover:scale-110" />
               {item.name}
             </Link>
           ))}
@@ -44,7 +41,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
         <div className="p-4 border-t">
           <button className="flex items-center gap-3 px-3 py-2 w-full text-left rounded-md text-sm font-medium text-destructive hover:bg-destructive/10 transition-colors">
             <LogOut className="h-4 w-4" />
-            {t("logout") || "Log out"}
+            Log out
           </button>
         </div>
       </aside>

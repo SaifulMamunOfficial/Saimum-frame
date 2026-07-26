@@ -70,15 +70,18 @@ export class EditorEngine {
    */
   async loadUserImage(file: File): Promise<void> {
     this.isLoading = true;
+    
+    // Revoke previous object URL if any
+    if (this.userImage) {
+      this.userImage.close();
+      this.userImage = null;
+    }
+    
     this.notify();
 
     try {
-      // Revoke previous object URL if any
-      if (this.userImage) {
-        this.userImage.close();
-      }
-
       const bitmap = await createImageBitmap(file, {
+        imageOrientation: "from-image",
         resizeQuality: "high",
       });
 

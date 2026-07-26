@@ -34,7 +34,10 @@ export function ImageUploader({ onImageLoad, hasImage, className }: ImageUploade
         }
 
         // PRIVACY: File is processed entirely in browser memory
-        const bitmap = await createImageBitmap(file, { resizeQuality: "high" });
+        const bitmap = await createImageBitmap(file, { 
+          imageOrientation: "from-image",
+          resizeQuality: "high" 
+        });
         onImageLoad(bitmap, file);
         analytics.upload();
       } catch (err) {

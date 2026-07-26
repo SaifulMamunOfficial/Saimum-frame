@@ -51,6 +51,7 @@ class ImageCache {
 
     const blob = await response.blob();
     const bitmap = await createImageBitmap(blob, {
+      imageOrientation: "from-image",
       resizeQuality: "high",
     });
 

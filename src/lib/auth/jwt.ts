@@ -1,8 +1,18 @@
 import { SignJWT, jwtVerify } from "jose";
 
-const JWT_SECRET = new TextEncoder().encode(
-  process.env.JWT_SECRET || "fallback-secret-change-in-production-minimum-32-chars"
-);
+const getSecret = () => {
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("JWT_SECRET environment variable is strictly required in production");
+    }
+    console.warn("WARNING: Using fallback JWT_SECRET for development.");
+    return "fallback-secret-change-in-production-minimum-32-chars";
+  }
+  return secret;
+};
+
+const JWT_SECRET = new TextEncoder().encode(getSecret());
 const JWT_EXPIRY = process.env.JWT_EXPIRY || "72h";
 
 export interface AdminJWTPayload {

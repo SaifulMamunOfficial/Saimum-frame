@@ -9,23 +9,29 @@ export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
   // Admin route protection
-  if (pathname.startsWith("/admin") || pathname.match(/^\/[a-z]{2}\/admin/)) {
-    const token = request.cookies.get(ADMIN_COOKIE_NAME)?.value;
+  if (pathname.startsWith("/admin")) {
+    // Skip token check for login page
+    if (!pathname.includes("/admin/login")) {
+      const token = request.cookies.get(ADMIN_COOKIE_NAME)?.value;
 
-    if (!token) {
-      const loginUrl = new URL("/login", request.url);
-      loginUrl.searchParams.set("from", pathname);
-      return NextResponse.redirect(loginUrl);
-    }
+      if (!token) {
+        const loginUrl = new URL("/admin/login", request.url);
+        loginUrl.searchParams.set("from", pathname);
+        return NextResponse.redirect(loginUrl);
+      }
 
-    const payload = await verifyAdminToken(token);
-    if (!payload) {
-      const loginUrl = new URL("/login", request.url);
-      loginUrl.searchParams.set("from", pathname);
-      const response = NextResponse.redirect(loginUrl);
-      response.cookies.delete(ADMIN_COOKIE_NAME);
-      return response;
+      const payload = await verifyAdminToken(token);
+      if (!payload) {
+        const loginUrl = new URL("/admin/login", request.url);
+        loginUrl.searchParams.set("from", pathname);
+        const response = NextResponse.redirect(loginUrl);
+        response.cookies.delete(ADMIN_COOKIE_NAME);
+        return response;
+      }
     }
+    
+    // Bypass i18n middleware for admin routes
+    return NextResponse.next();
   }
 
   // Apply i18n middleware for all other routes

@@ -21,9 +21,18 @@ export class ExportEngine {
     const { resolution, format, quality = 0.92 } = options;
     const size = resolution;
 
-    // Use OffscreenCanvas for performance (no DOM required)
-    const canvas = new OffscreenCanvas(size, size);
-    const ctx = canvas.getContext("2d")!;
+    const hasOffscreenCanvas = typeof OffscreenCanvas !== "undefined";
+    const canvas = hasOffscreenCanvas 
+      ? new OffscreenCanvas(size, size) 
+      : document.createElement("canvas");
+
+    if (!hasOffscreenCanvas) {
+      (canvas as HTMLCanvasElement).width = size;
+      (canvas as HTMLCanvasElement).height = size;
+    }
+
+    const ctx = canvas.getContext("2d") as CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
+    if (!ctx) throw new Error("Could not get 2d context");
 
     // Clear
     ctx.clearRect(0, 0, size, size);
@@ -53,11 +62,27 @@ export class ExportEngine {
 
     // Export
     const mimeType = this.getMimeType(format);
-    const blob = await canvas.convertToBlob({
-      type: mimeType,
-      quality: format === "png" ? undefined : quality,
-    });
+    let blob: Blob | null = null;
+    
+    if (hasOffscreenCanvas) {
+      blob = await (canvas as OffscreenCanvas).convertToBlob({
+        type: mimeType,
+        quality: format === "png" ? undefined : quality,
+      });
+    } else {
+      blob = await new Promise((resolve, reject) => {
+        (canvas as HTMLCanvasElement).toBlob(
+          (b) => {
+            if (b) resolve(b);
+            else reject(new Error("Canvas toBlob failed"));
+          },
+          mimeType,
+          format === "png" ? undefined : quality
+        );
+      });
+    }
 
+    if (!blob) throw new Error("Export failed: generated blob is empty");
     return blob;
   }
 
