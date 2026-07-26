@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import Link from "next/link";
-import { LayoutDashboard, Frame, BarChart3, Settings, LogOut } from "lucide-react";
+import { LayoutDashboard, Frame, BarChart3, Settings, LogOut, FolderHeart } from "lucide-react";
 
 interface AdminLayoutProps {
   children: ReactNode;
@@ -10,6 +10,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
   const navItems = [
     { name: "Dashboard", href: "/admin", icon: LayoutDashboard },
     { name: "Frames", href: "/admin/frames", icon: Frame },
+    { name: "Categories", href: "/admin/categories", icon: FolderHeart },
     { name: "Analytics", href: "/admin/analytics", icon: BarChart3 },
     { name: "Settings", href: "/admin/settings", icon: Settings },
   ];
