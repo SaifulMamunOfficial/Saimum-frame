@@ -50,6 +50,7 @@ export function TopFramesList({ frames }: TopFramesListProps) {
                           src={frame.imageUrl}
                           alt={frame.title}
                           fill
+                          sizes="48px"
                           className="object-cover"
                         />
                       ) : (

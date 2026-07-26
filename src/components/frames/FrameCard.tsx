@@ -46,8 +46,9 @@ export function FrameCard({ frame, className, onClick }: FrameCardProps) {
                 src={userImageUrl}
                 alt="User preview"
                 fill
+                sizes="(max-width: 768px) 50vw, 33vw"
                 className="object-cover z-0"
-                unoptimized // object URLs can't be optimized by Next.js
+                unoptimized
               />
             )}
             

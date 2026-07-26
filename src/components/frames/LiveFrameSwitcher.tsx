@@ -50,6 +50,7 @@ export function LiveFrameSwitcher({ frames, className }: LiveFrameSwitcherProps)
                         src={userImageUrl}
                         alt="User preview"
                         fill
+                        sizes="80px"
                         className="object-cover z-0"
                         unoptimized
                       />
