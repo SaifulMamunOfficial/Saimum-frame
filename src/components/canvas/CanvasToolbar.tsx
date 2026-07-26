@@ -63,7 +63,7 @@ export function CanvasToolbar({ variant = "desktop", className }: CanvasToolbarP
           </span>
           <Slider
             min={10}
-            max={100}
+            max={500}
             step={5}
             value={[Math.round(transform.scaleX * 100)]}
             onValueChange={(val: any) => {
@@ -207,7 +207,7 @@ export function CanvasToolbar({ variant = "desktop", className }: CanvasToolbarP
           </Label>
           <Slider
             min={10}
-            max={100}
+            max={500}
             step={5}
             value={[Math.round(transform.scaleX * 100)]}
             onValueChange={(val: any) => {

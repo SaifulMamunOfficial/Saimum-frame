@@ -125,7 +125,7 @@ export class EditorEngine {
 
   zoom(delta: number): void {
     this.saveHistory("zoom");
-    const newScale = Math.max(0.1, Math.min(1.0, this.transform.scaleX + delta));
+    const newScale = Math.max(0.05, Math.min(5.0, this.transform.scaleX + delta));
     this.transform = {
       ...this.transform,
       scaleX: newScale,
