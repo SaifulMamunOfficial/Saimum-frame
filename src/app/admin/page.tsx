@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { prisma } from "@/lib/db/prisma";
 import { StatCard } from "@/components/admin/StatCard";
 import { TopFramesList } from "@/components/admin/TopFramesList";

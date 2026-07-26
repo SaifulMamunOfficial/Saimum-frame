@@ -1,4 +1,6 @@
-﻿import { prisma } from "@/lib/db/prisma";
+export const dynamic = "force-dynamic";
+
+import { prisma } from "@/lib/db/prisma";
 import { CategoriesManager } from "@/components/admin/CategoriesManager";
 
 export default async function AdminCategories() {

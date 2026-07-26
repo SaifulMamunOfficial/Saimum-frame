@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { prisma } from "@/lib/db/prisma";
 import { BarChart3, Activity, Users, MonitorSmartphone } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";

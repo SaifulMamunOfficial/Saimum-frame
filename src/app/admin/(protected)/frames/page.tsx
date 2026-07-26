@@ -1,4 +1,6 @@
-﻿import { prisma } from "@/lib/db/prisma";
+export const dynamic = "force-dynamic";
+
+import { prisma } from "@/lib/db/prisma";
 import { FramesTable } from "@/components/admin/FramesTable";
 import { Plus } from "lucide-react";
 import Link from "next/link";
