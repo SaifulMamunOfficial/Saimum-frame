@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode } from "react";
+import { ReactNode, ReactElement } from "react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import {
   Drawer,
@@ -15,7 +15,7 @@ import { useTranslations } from "next-intl";
 
 interface BottomSheetProps {
   children: ReactNode;
-  trigger?: ReactNode;
+  trigger?: ReactElement;
   title?: string;
 }
 
