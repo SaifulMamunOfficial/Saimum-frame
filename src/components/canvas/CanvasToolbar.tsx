@@ -115,7 +115,7 @@ export function CanvasToolbar({ variant = "desktop", className }: CanvasToolbarP
   }
 
   return (
-    <TooltipProvider delayDuration={300}>
+    <TooltipProvider delay={300}>
       <div className={cn("flex flex-row items-center justify-center flex-wrap gap-3 bg-muted/20 p-2.5 rounded-2xl border shadow-sm", className)}>
         
         {/* Primary Action: Upload */}

@@ -21,7 +21,7 @@ export function UndoRedoButtons({ size = "default", className }: UndoRedoButtons
   const iconSize = size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4";
 
   return (
-    <TooltipProvider delayDuration={300}>
+    <TooltipProvider delay={300}>
       <div className={cn("flex items-center gap-1", className)}>
         <Tooltip>
           <TooltipTrigger render={
