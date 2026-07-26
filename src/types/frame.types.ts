@@ -71,6 +71,9 @@ export interface AnalyticsEventPayload {
   resolution?: 1024 | 2048 | 3000 | 4096;
 }
 
+export type DeviceType = "mobile" | "tablet" | "desktop";
+export type BrowserType = "chrome" | "safari" | "firefox" | "samsung" | "edge" | "other";
+
 // Admin types
 export interface CreateFramePayload {
   slug: string;
